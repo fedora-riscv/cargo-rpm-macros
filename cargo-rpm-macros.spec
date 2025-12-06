@@ -58,6 +58,7 @@ RPM macros for building source packages for Rust projects.
 
 %install
 install -D -p -m 0644 -t %{buildroot}/%{_rpmmacrodir} macros.d/macros.cargo
+install -D -p -m 0644 -t %{buildroot}/%{_rpmmacrodir} macros.d/macros.cargo-buildsys
 install -D -p -m 0644 -t %{buildroot}/%{_rpmmacrodir} macros.d/macros.rust
 %if ! 0%{?rhel}
 install -D -p -m 0644 -t %{buildroot}/%{_rpmmacrodir} macros.d/macros.rust-srpm
@@ -74,6 +75,7 @@ pytest -vv
 %files
 %license LICENSE
 %{_rpmmacrodir}/macros.cargo
+%{_rpmmacrodir}/macros.cargo-buildsys
 %if 0%{?rhel}
 %{_rpmmacrodir}/macros.rust
 %endif
